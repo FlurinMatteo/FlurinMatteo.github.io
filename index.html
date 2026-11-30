@@ -4,18 +4,18 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Flurin Matteo Zurbriggen — Systems &amp; Kernel Engineering</title>
-  <meta name="description" content="Official page of Flurin Matteo Zurbriggen, Computer Science &amp; Systems Engineering student at HES-SO Valais-Wallis (Zermatt / Sierre, Switzerland). Focused on Rust, C++, eBPF/XDP, CUDA, and Linux internals." />
-  <meta name="keywords" content="Flurin Matteo Zurbriggen, FlurinMatteo, HES-SO Valais, Zermatt, Sierre, Systems Programming, Rust, C++, eBPF, XDP, CUDA, Reverse Engineering" />
+  <meta name="description" content="Official portal of Flurin Matteo Zurbriggen, Computer Science &amp; Systems Engineering undergraduate at HES-SO Valais-Wallis (Zermatt / Sierre, Switzerland). Specializing in Rust, C++, eBPF/XDP, CUDA, and Linux kernel internals." />
+  <meta name="keywords" content="Flurin Matteo Zurbriggen, FlurinMatteo, HES-SO Valais-Wallis, Zermatt, Sierre, Systems Programming, Rust, C++, eBPF, XDP, CUDA, Linux Kernel, Reverse Engineering" />
   <meta name="author" content="Flurin Matteo Zurbriggen" />
   <link rel="canonical" href="https://flurinmatteo.github.io/" />
 
-  <!-- Open Graph / Social Preview -->
+  <!-- Open Graph / Social Cards -->
   <meta property="og:title" content="Flurin Matteo Zurbriggen — Systems &amp; Kernel Engineering" />
   <meta property="og:description" content="BSc Computer Science @ HES-SO Valais-Wallis · Low-Level Systems, eBPF/XDP, Rust &amp; Reverse Engineering · Zermatt, Switzerland." />
   <meta property="og:type" content="profile" />
   <meta property="og:url" content="https://flurinmatteo.github.io/" />
 
-  <!-- Structured Data (JSON-LD) for Google Search -->
+  <!-- Schema.org JSON-LD for Google Search Indexing -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -52,167 +52,420 @@
 
   <style>
     :root {
-      --bg: #0d1117;
-      --panel: #161b22;
-      --border: #30363d;
+      --bg: #080b10;
+      --bg-elevated: #0d1219;
+      --panel: rgba(16, 22, 31, 0.85);
+      --border: #212a36;
+      --border-bright: #324154;
       --text: #e6edf3;
       --muted: #8b949e;
       --cyan: #38bdf8;
+      --cyan-glow: rgba(56, 189, 248, 0.16);
       --green: #10b981;
+      --green-glow: rgba(16, 185, 129, 0.18);
+      --amber: #f59e0b;
     }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
+
     body {
       background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 50% 0%, rgba(56, 189, 248, 0.08), transparent 55%),
+        linear-gradient(rgba(56, 189, 248, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(56, 189, 248, 0.03) 1px, transparent 1px);
+      background-size: 100% 100%, 32px 32px, 32px 32px;
       color: var(--text);
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
       line-height: 1.6;
-      padding: 3rem 1.5rem;
+      min-height: 100vh;
+      padding: 2rem 1.25rem 4rem;
     }
-    .container { max-width: 780px; margin: 0 auto; }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    /* Top Telemetry Bar */
+    .telemetry-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.55rem 0.95rem;
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-bottom: 1.75rem;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      color: var(--green);
+      font-weight: 600;
+    }
+
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 8px var(--green);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.85); }
+    }
+
+    /* Hero Header */
     header {
       border-bottom: 1px solid var(--border);
       padding-bottom: 1.75rem;
       margin-bottom: 2rem;
     }
-    .prompt { color: var(--green); font-size: 0.9rem; margin-bottom: 0.5rem; }
-    h1 {
-      font-size: 2rem;
-      letter-spacing: 0.04em;
-      color: #ffffff;
-      margin-bottom: 0.4rem;
+
+    .prompt-tag {
+      color: var(--green);
+      font-size: 0.88rem;
+      margin-bottom: 0.45rem;
     }
-    .subtitle { color: var(--cyan); font-size: 0.95rem; }
-    .meta { color: var(--muted); font-size: 0.85rem; margin-top: 0.75rem; }
-    section { margin-bottom: 2rem; }
-    h2 {
+
+    h1 {
+      font-size: clamp(1.85rem, 4vw, 2.55rem);
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      color: #ffffff;
+      line-height: 1.2;
+      margin-bottom: 0.45rem;
+    }
+
+    .subtitle {
+      color: var(--cyan);
       font-size: 0.95rem;
+      letter-spacing: 0.06em;
+      margin-bottom: 0.85rem;
+    }
+
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .badge {
+      font-size: 0.76rem;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 0.25rem 0.65rem;
+      border-radius: 4px;
+    }
+
+    .badge span { color: var(--cyan); font-weight: 600; }
+
+    /* Section Headings */
+    section { margin-bottom: 2.35rem; }
+
+    .sec-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 0.95rem;
+    }
+
+    h2 {
+      font-size: 0.92rem;
       color: var(--cyan);
       text-transform: uppercase;
-      letter-spacing: 0.08em;
-      margin-bottom: 0.9rem;
+      letter-spacing: 0.09em;
     }
-    p { color: var(--text); font-size: 0.92rem; margin-bottom: 1rem; }
+
+    .sec-hint {
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    /* Interactive Terminal */
+    .terminal {
+      background: #06090e;
+      border: 1px solid var(--border-bright);
+      border-radius: 8px;
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.45);
+      overflow: hidden;
+    }
+
+    .terminal-top {
+      background: #111722;
+      border-bottom: 1px solid var(--border);
+      padding: 0.55rem 0.9rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+
+    .dots { display: flex; gap: 6px; }
+    .dot { width: 10px; height: 10px; border-radius: 50%; }
+    .dot.r { background: #ef4444; }
+    .dot.y { background: #f59e0b; }
+    .dot.g { background: #10b981; }
+
+    .terminal-body {
+      padding: 1rem 1.1rem;
+      font-size: 0.85rem;
+      max-height: 290px;
+      overflow-y: auto;
+    }
+
+    .term-line { margin-bottom: 0.45rem; white-space: pre-wrap; word-break: break-word; }
+    .term-cmd { color: var(--green); }
+    .term-out { color: #cbd5e1; }
+    .term-accent { color: var(--cyan); }
+
+    .term-input-row {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-top: 0.35rem;
+    }
+
+    .term-prompt {
+      color: var(--green);
+      white-space: nowrap;
+      user-select: none;
+    }
+
+    #term-input {
+      background: transparent;
+      border: none;
+      outline: none;
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.85rem;
+      width: 100%;
+      caret-color: var(--cyan);
+    }
+
+    .quick-cmds {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      padding: 0.65rem 1rem;
+      background: #0b0f17;
+      border-top: 1px solid var(--border);
+    }
+
+    .cmd-chip {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.75rem;
+      padding: 0.22rem 0.6rem;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .cmd-chip:hover {
+      border-color: var(--cyan);
+      color: var(--cyan);
+      background: var(--cyan-glow);
+    }
+
+    /* Repository Grid */
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
       gap: 1rem;
     }
+
     .card {
       background: var(--panel);
       border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 1.1rem;
+      border-radius: 8px;
+      padding: 1.15rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
     }
-    .card-title {
+
+    .card:hover {
+      transform: translateY(-2px);
+      border-color: var(--cyan);
+      box-shadow: 0 8px 24px rgba(56, 189, 248, 0.08);
+    }
+
+    .card-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 0.45rem;
+      gap: 0.5rem;
+      margin-bottom: 0.55rem;
     }
-    .card-title a {
+
+    .card-top a {
       color: var(--cyan);
       text-decoration: none;
       font-weight: 700;
-      font-size: 0.95rem;
+      font-size: 0.96rem;
     }
-    .card-title a:hover { text-decoration: underline; }
-    .lang {
-      font-size: 0.75rem;
-      color: var(--muted);
-      border: 1px solid var(--border);
-      padding: 0.1rem 0.45rem;
+
+    .card-top a:hover { text-decoration: underline; }
+
+    .lang-pill {
+      font-size: 0.72rem;
+      color: var(--text);
+      background: #141c27;
+      border: 1px solid var(--border-bright);
+      padding: 0.12rem 0.5rem;
       border-radius: 999px;
+      white-space: nowrap;
     }
-    .card p { font-size: 0.85rem; color: var(--muted); margin-bottom: 0; }
-    .links { display: flex; flex-wrap: wrap; gap: 1rem; }
-    .btn {
-      display: inline-block;
+
+    .card p {
+      font-size: 0.83rem;
+      color: var(--muted);
+      margin-bottom: 0.85rem;
+    }
+
+    .card-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.74rem;
+      color: var(--green);
+      border-top: 1px solid var(--border);
+      padding-top: 0.55rem;
+    }
+
+    /* Stack Table & Homelab Box */
+    .matrix {
+      width: 100%;
+      border-collapse: collapse;
       background: var(--panel);
       border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      font-size: 0.82rem;
+    }
+
+    .matrix th, .matrix td {
+      padding: 0.75rem 0.95rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .matrix th {
+      background: #111722;
+      color: var(--cyan);
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .matrix tr:last-child td { border-bottom: none; }
+    .matrix td:first-child { color: #ffffff; font-weight: 600; white-space: nowrap; }
+    .matrix td:last-child { color: var(--muted); }
+
+    .ascii-box {
+      background: #06090e;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1rem 1.15rem;
+      font-size: 0.78rem;
+      color: #cbd5e1;
+      overflow-x: auto;
+      line-height: 1.45;
+    }
+
+    /* Endpoints & Footer */
+    .endpoints {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-bright);
       color: var(--text);
       text-decoration: none;
-      padding: 0.55rem 1rem;
+      padding: 0.55rem 0.95rem;
       border-radius: 6px;
-      font-size: 0.88rem;
+      font-family: inherit;
+      font-size: 0.82rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
     }
-    .btn:hover { border-color: var(--cyan); color: var(--cyan); }
+
+    .btn:hover {
+      border-color: var(--cyan);
+      color: var(--cyan);
+      background: var(--cyan-glow);
+    }
+
     footer {
       border-top: 1px solid var(--border);
       padding-top: 1.25rem;
       color: var(--muted);
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       display: flex;
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 0.5rem;
     }
+
+    @media (max-width: 600px) {
+      .grid { grid-template-columns: 1fr; }
+      .matrix td:first-child { white-space: normal; }
+    }
   </style>
 </head>
 <body>
   <main class="container">
+    <!-- Top Live Status -->
+    <div class="telemetry-bar">
+      <div class="status-pill"><span class="pulse-dot"></span> ZERMATT-NODE // AS13030 ONLINE</div>
+      <div>46.0207° N, 7.7491° E (1,620m)</div>
+      <div id="ch-clock">CET --:--:--</div>
+    </div>
+
+    <!-- Header -->
     <header>
-      <div class="prompt">[root@zermatt-node]# ./whoami --public</div>
+      <div class="prompt-tag">[root@zermatt-node]# ./whoami --public</div>
       <h1>Flurin Matteo Zurbriggen</h1>
       <div class="subtitle">LOW-LEVEL SYSTEMS // REVERSE ENGINEERING // ZERMATT, CH</div>
-      <div class="meta">BSc Computer Science &amp; Systems Engineering @ HES-SO Valais-Wallis · PGP: 0x9F4B2C8E</div>
+      <div class="badges">
+        <div class="badge"><span>UNI</span> HES-SO Valais-Wallis (BSc CS)</div>
+        <div class="badge"><span>KERNEL</span> Linux 6.11-zen / eBPF-XDP</div>
+        <div class="badge"><span>LANGS</span> Rust · C++20 · C11 · ASM</div>
+        <div class="badge"><span>PGP</span> 0x9F4B2C8E</div>
+      </div>
     </header>
 
+    <!-- 0x01 Interactive Shell -->
     <section>
-      <h2>0x01 // About</h2>
-      <p>
-        Computer Science undergraduate based in Zermatt and Sierre (Valais, Switzerland), focusing on kernel-space packet filtering, zero-allocation distributed systems, GPU-accelerated perception, and reproducible Linux environments.
-      </p>
-    </section>
-
-    <section>
-      <h2>0x02 // Selected Repositories</h2>
-      <div class="grid">
-        <article class="card">
-          <div class="card-title">
-            <a href="https://github.com/FlurinMatteo/matterhorn-lidar-slam">matterhorn-lidar-slam</a>
-            <span class="lang">C++ / CUDA</span>
-          </div>
-          <p>Real-time 3D LiDAR-Inertial Odometry &amp; CUDA SLAM engine for autonomous alpine rescue UAVs.</p>
-        </article>
-
-        <article class="card">
-          <div class="card-title">
-            <a href="https://github.com/FlurinMatteo/mgb-sbb-transit-engine">mgb-sbb-transit-engine</a>
-            <span class="lang">Rust</span>
-          </div>
-          <p>Zero-allocation Rust GTFS-RT rail telemetry daemon &amp; p99 delay prediction engine for MGB &amp; SBB.</p>
-        </article>
-
-        <article class="card">
-          <div class="card-title">
-            <a href="https://github.com/FlurinMatteo/zero-copy-kv-store">zero-copy-kv-store</a>
-            <span class="lang">Rust</span>
-          </div>
-          <p>Distributed crash-safe LSM-tree storage engine written in Rust using Linux io_uring and Bloom filters.</p>
-        </article>
-
-        <article class="card">
-          <div class="card-title">
-            <a href="https://github.com/FlurinMatteo/ebpf-net-sentinel">ebpf-net-sentinel</a>
-            <span class="lang">C / eBPF</span>
-          </div>
-          <p>Kernel-space XDP packet filter and line-rate DDoS mitigation firewall at the NIC driver level.</p>
-        </article>
+      <div class="sec-header">
+        <h2>0x01 // Interactive Shell</h2>
+        <span class="sec-hint">type 'help' or click a command</span>
       </div>
-    </section>
-
-    <section>
-      <h2>0x03 // Endpoints</h2>
-      <div class="links">
-        <a class="btn" href="https://github.com/FlurinMatteo">GitHub (@FlurinMatteo)</a>
-        <a class="btn" href="https://github.com/FlurinMatteo/dotfiles">Dotfiles (Arch / NixOS / Neovim)</a>
-      </div>
-    </section>
-
-    <footer>
-      <span>Flurin Matteo Zurbriggen · Zermatt, Valais, Switzerland</span>
-      <span>AS13030 // 46.0207° N, 7.7491° E</span>
-    </footer>
-  </main>
-</body>
-</html>
+      <div class="terminal" id="terminal-box">
+        <div class="terminal-top">
+          <div class="dots"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span></div>
+          <span>flurin@matterhorn-workstation: ~ (zsh)</span>
+          <span>pty/0</span>
+        </div>
+        <div class="terminal-body" id
