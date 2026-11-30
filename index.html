@@ -3,19 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Flurin Matteo Zurbriggen — Systems &amp; Kernel Engineering</title>
-  <meta name="description" content="Official portal of Flurin Matteo Zurbriggen, Computer Science &amp; Systems Engineering undergraduate at HES-SO Valais-Wallis (Zermatt / Sierre, Switzerland). Specializing in Rust, C++, eBPF/XDP, CUDA, and Linux kernel internals." />
-  <meta name="keywords" content="Flurin Matteo Zurbriggen, FlurinMatteo, HES-SO Valais-Wallis, Zermatt, Sierre, Systems Programming, Rust, C++, eBPF, XDP, CUDA, Linux Kernel, Reverse Engineering" />
+  <title>Flurin Matteo Zurbriggen // root@zermatt-node</title>
+  <meta name="description" content="Flurin Matteo Zurbriggen — Computer Science & Systems Engineering at HES-SO Valais-Wallis (Zermatt / Sierre, Switzerland). Rust, C++, eBPF/XDP, CUDA & Reverse Engineering." />
+  <meta name="keywords" content="Flurin Matteo Zurbriggen, FlurinMatteo, HES-SO Valais-Wallis, Zermatt, Sierre, Rust, C++, eBPF, XDP, CUDA, Reverse Engineering, Linux Kernel" />
   <meta name="author" content="Flurin Matteo Zurbriggen" />
   <link rel="canonical" href="https://flurinmatteo.github.io/" />
-
-  <!-- Open Graph / Social Cards -->
-  <meta property="og:title" content="Flurin Matteo Zurbriggen — Systems &amp; Kernel Engineering" />
-  <meta property="og:description" content="BSc Computer Science @ HES-SO Valais-Wallis · Low-Level Systems, eBPF/XDP, Rust &amp; Reverse Engineering · Zermatt, Switzerland." />
-  <meta property="og:type" content="profile" />
-  <meta property="og:url" content="https://flurinmatteo.github.io/" />
-
-  <!-- Schema.org JSON-LD for Google Search Indexing -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -24,448 +16,522 @@
     "alternateName": "FlurinMatteo",
     "url": "https://flurinmatteo.github.io/",
     "jobTitle": "Computer Science & Systems Engineering Student",
-    "affiliation": {
-      "@type": "CollegeOrUniversity",
-      "name": "HES-SO Valais-Wallis"
-    },
-    "address": {
-      "@type": "PostalAddress",
-      "addressLocality": "Zermatt",
-      "addressRegion": "Valais",
-      "addressCountry": "CH"
-    },
-    "sameAs": [
-      "https://github.com/FlurinMatteo"
-    ],
-    "knowsAbout": [
-      "Systems Programming",
-      "Rust",
-      "C++",
-      "eBPF",
-      "XDP",
-      "CUDA",
-      "Linux Kernel",
-      "Reverse Engineering"
-    ]
+    "affiliation": { "@type": "CollegeOrUniversity", "name": "HES-SO Valais-Wallis" },
+    "address": { "@type": "PostalAddress", "addressLocality": "Zermatt", "addressRegion": "Valais", "addressCountry": "CH" },
+    "sameAs": ["https://github.com/FlurinMatteo"]
   }
   </script>
-
   <style>
     :root {
-      --bg: #080b10;
-      --bg-elevated: #0d1219;
-      --panel: rgba(16, 22, 31, 0.85);
-      --border: #212a36;
-      --border-bright: #324154;
-      --text: #e6edf3;
-      --muted: #8b949e;
-      --cyan: #38bdf8;
-      --cyan-glow: rgba(56, 189, 248, 0.16);
-      --green: #10b981;
-      --green-glow: rgba(16, 185, 129, 0.18);
-      --amber: #f59e0b;
+      --bg: #05080c;
+      --panel: rgba(10, 16, 24, 0.86);
+      --border: #1b2838;
+      --cyan: #00f0ff;
+      --green: #00ff9d;
+      --red: #ff2a6d;
+      --text: #e2e8f0;
+      --muted: #7f8ea3;
     }
-
     * { box-sizing: border-box; margin: 0; padding: 0; }
-
     body {
-      background-color: var(--bg);
-      background-image:
-        radial-gradient(circle at 50% 0%, rgba(56, 189, 248, 0.08), transparent 55%),
-        linear-gradient(rgba(56, 189, 248, 0.03) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(56, 189, 248, 0.03) 1px, transparent 1px);
-      background-size: 100% 100%, 32px 32px, 32px 32px;
+      background: var(--bg);
       color: var(--text);
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
-      line-height: 1.6;
-      min-height: 100vh;
-      padding: 2rem 1.25rem 4rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      line-height: 1.55;
+      overflow-x: hidden;
     }
-
-    .container {
-      max-width: 900px;
+    #hex-canvas {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      opacity: 0.22;
+      pointer-events: none;
+    }
+    .scanlines {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background: repeating-linear-gradient(to bottom, transparent 0px, transparent 2px, rgba(0, 240, 255, 0.025) 3px, rgba(0, 0, 0, 0.25) 4px);
+    }
+    .wrap {
+      position: relative;
+      z-index: 2;
+      max-width: 960px;
       margin: 0 auto;
+      padding: 1.75rem 1.25rem 4rem;
     }
-
-    /* Top Telemetry Bar */
-    .telemetry-bar {
+    .hud-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
       gap: 0.75rem;
-      background: var(--bg-elevated);
+      background: var(--panel);
       border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 0.55rem 0.95rem;
+      border-left: 3px solid var(--green);
+      padding: 0.55rem 1rem;
       font-size: 0.76rem;
-      color: var(--muted);
+      margin-bottom: 1.75rem;
+      backdrop-filter: blur(6px);
+    }
+    .live { color: var(--green); font-weight: 700; display: flex; align-items: center; gap: 0.5rem; }
+    .dot-pulse { width: 8px; height: 8px; border-radius: 50%; background: var(--green); box-shadow: 0 0 10px var(--green); animation: blink 1.4s infinite; }
+    @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.25; } }
+
+    header {
+      border: 1px solid var(--border);
+      background: var(--panel);
+      padding: 1.75rem;
+      margin-bottom: 1.75rem;
+      position: relative;
+      backdrop-filter: blur(6px);
+    }
+    header::before {
+      content: "SYS_ID // 0x9F4B2C8E";
+      position: absolute;
+      top: -0.65rem;
+      right: 1rem;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--cyan);
+      font-size: 0.7rem;
+      padding: 0.1rem 0.5rem;
+    }
+    .boot { color: var(--green); font-size: 0.85rem; margin-bottom: 0.4rem; }
+    h1.glitch {
+      font-size: clamp(1.8rem, 4.5vw, 2.75rem);
+      font-weight: 900;
+      color: #fff;
+      letter-spacing: 0.04em;
+      text-shadow: 2px 0 var(--red), -2px 0 var(--cyan);
+      margin-bottom: 0.4rem;
+    }
+    .sub { color: var(--cyan); font-size: 0.92rem; letter-spacing: 0.08em; margin-bottom: 1rem; }
+    .tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .tag {
+      font-size: 0.75rem;
+      border: 1px solid var(--border);
+      background: rgba(0, 240, 255, 0.05);
+      padding: 0.25rem 0.65rem;
+      color: var(--text);
+    }
+    .tag b { color: var(--cyan); }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 1.25rem;
       margin-bottom: 1.75rem;
     }
+    @media (max-width: 820px) { .grid-2 { grid-template-columns: 1fr; } }
 
-    .status-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
-      color: var(--green);
-      font-weight: 600;
-    }
-
-    .pulse-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--green);
-      box-shadow: 0 0 8px var(--green);
-      animation: pulse 2s infinite;
-    }
-
-    @keyframes pulse {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.45; transform: scale(0.85); }
-    }
-
-    /* Hero Header */
-    header {
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 1.75rem;
-      margin-bottom: 2rem;
-    }
-
-    .prompt-tag {
-      color: var(--green);
-      font-size: 0.88rem;
-      margin-bottom: 0.45rem;
-    }
-
-    h1 {
-      font-size: clamp(1.85rem, 4vw, 2.55rem);
-      font-weight: 800;
-      letter-spacing: 0.03em;
-      color: #ffffff;
-      line-height: 1.2;
-      margin-bottom: 0.45rem;
-    }
-
-    .subtitle {
-      color: var(--cyan);
-      font-size: 0.95rem;
-      letter-spacing: 0.06em;
-      margin-bottom: 0.85rem;
-    }
-
-    .badges {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-    }
-
-    .badge {
-      font-size: 0.76rem;
-      background: var(--bg-elevated);
+    .box {
+      background: var(--panel);
       border: 1px solid var(--border);
-      color: var(--text);
-      padding: 0.25rem 0.65rem;
-      border-radius: 4px;
-    }
-
-    .badge span { color: var(--cyan); font-weight: 600; }
-
-    /* Section Headings */
-    section { margin-bottom: 2.35rem; }
-
-    .sec-header {
+      backdrop-filter: blur(6px);
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 0.95rem;
+      flex-direction: column;
     }
-
-    h2 {
-      font-size: 0.92rem;
-      color: var(--cyan);
-      text-transform: uppercase;
-      letter-spacing: 0.09em;
-    }
-
-    .sec-hint {
-      font-size: 0.75rem;
-      color: var(--muted);
-    }
-
-    /* Interactive Terminal */
-    .terminal {
-      background: #06090e;
-      border: 1px solid var(--border-bright);
-      border-radius: 8px;
-      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.45);
-      overflow: hidden;
-    }
-
-    .terminal-top {
-      background: #111722;
+    .box-head {
+      background: rgba(17, 27, 40, 0.9);
       border-bottom: 1px solid var(--border);
-      padding: 0.55rem 0.9rem;
+      padding: 0.5rem 0.85rem;
+      font-size: 0.75rem;
+      color: var(--cyan);
       display: flex;
-      align-items: center;
       justify-content: space-between;
-      font-size: 0.76rem;
-      color: var(--muted);
-    }
-
-    .dots { display: flex; gap: 6px; }
-    .dot { width: 10px; height: 10px; border-radius: 50%; }
-    .dot.r { background: #ef4444; }
-    .dot.y { background: #f59e0b; }
-    .dot.g { background: #10b981; }
-
-    .terminal-body {
-      padding: 1rem 1.1rem;
-      font-size: 0.85rem;
-      max-height: 290px;
-      overflow-y: auto;
-    }
-
-    .term-line { margin-bottom: 0.45rem; white-space: pre-wrap; word-break: break-word; }
-    .term-cmd { color: var(--green); }
-    .term-out { color: #cbd5e1; }
-    .term-accent { color: var(--cyan); }
-
-    .term-input-row {
-      display: flex;
       align-items: center;
-      gap: 0.5rem;
-      margin-top: 0.35rem;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
     }
-
-    .term-prompt {
-      color: var(--green);
-      white-space: nowrap;
-      user-select: none;
+    .term-body {
+      padding: 0.9rem;
+      height: 270px;
+      overflow-y: auto;
+      font-size: 0.82rem;
     }
-
-    #term-input {
+    .line { margin-bottom: 0.4rem; white-space: pre-wrap; word-break: break-word; }
+    .c-green { color: var(--green); }
+    .c-cyan { color: var(--cyan); }
+    .c-muted { color: var(--muted); }
+    .prompt-row { display: flex; align-items: center; gap: 0.45rem; margin-top: 0.3rem; }
+    .prompt-row span { color: var(--green); white-space: nowrap; }
+    #cmd-in {
       background: transparent;
       border: none;
       outline: none;
-      color: #ffffff;
+      color: #fff;
       font-family: inherit;
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       width: 100%;
-      caret-color: var(--cyan);
+      caret-color: var(--green);
     }
-
-    .quick-cmds {
+    .chips {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.45rem;
-      padding: 0.65rem 1rem;
-      background: #0b0f17;
+      gap: 0.4rem;
+      padding: 0.55rem 0.85rem;
       border-top: 1px solid var(--border);
+      background: rgba(5, 8, 12, 0.7);
     }
-
-    .cmd-chip {
-      background: var(--bg-elevated);
+    .chip {
+      background: transparent;
       border: 1px solid var(--border);
       color: var(--muted);
       font-family: inherit;
-      font-size: 0.75rem;
-      padding: 0.22rem 0.6rem;
-      border-radius: 4px;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-
-    .cmd-chip:hover {
-      border-color: var(--cyan);
-      color: var(--cyan);
-      background: var(--cyan-glow);
-    }
-
-    /* Repository Grid */
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
-      gap: 1rem;
-    }
-
-    .card {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 1.15rem;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
-    }
-
-    .card:hover {
-      transform: translateY(-2px);
-      border-color: var(--cyan);
-      box-shadow: 0 8px 24px rgba(56, 189, 248, 0.08);
-    }
-
-    .card-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 0.5rem;
-      margin-bottom: 0.55rem;
-    }
-
-    .card-top a {
-      color: var(--cyan);
-      text-decoration: none;
-      font-weight: 700;
-      font-size: 0.96rem;
-    }
-
-    .card-top a:hover { text-decoration: underline; }
-
-    .lang-pill {
       font-size: 0.72rem;
-      color: var(--text);
-      background: #141c27;
-      border: 1px solid var(--border-bright);
-      padding: 0.12rem 0.5rem;
-      border-radius: 999px;
-      white-space: nowrap;
+      padding: 0.2rem 0.55rem;
+      cursor: pointer;
     }
+    .chip:hover { border-color: var(--green); color: var(--green); }
 
-    .card p {
-      font-size: 0.83rem;
-      color: var(--muted);
+    /* Live XDP Monitor */
+    .xdp-wrap { padding: 0.9rem; display: flex; flex-direction: column; justify-content: space-between; height: 100%; }
+    #xdp-canvas { width: 100%; height: 145px; background: #040609; border: 1px solid var(--border); }
+    .xdp-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; margin-top: 0.75rem; font-size: 0.76rem; }
+    .stat-card { border: 1px solid var(--border); padding: 0.5rem; background: rgba(4, 6, 9, 0.6); }
+    .stat-val { font-size: 1rem; font-weight: 700; margin-top: 0.15rem; }
+
+    /* Repos */
+    .sec-title {
+      color: var(--cyan);
+      font-size: 0.88rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
       margin-bottom: 0.85rem;
-    }
-
-    .card-meta {
       display: flex;
       justify-content: space-between;
-      font-size: 0.74rem;
-      color: var(--green);
-      border-top: 1px solid var(--border);
-      padding-top: 0.55rem;
     }
-
-    /* Stack Table & Homelab Box */
-    .matrix {
-      width: 100%;
-      border-collapse: collapse;
+    .repos {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.75rem;
+    }
+    .repo {
       background: var(--panel);
       border: 1px solid var(--border);
-      border-radius: 8px;
-      overflow: hidden;
-      font-size: 0.82rem;
+      padding: 1rem;
+      transition: 0.15s;
+      backdrop-filter: blur(6px);
     }
+    .repo:hover { border-color: var(--cyan); transform: translateY(-2px); box-shadow: 0 0 20px rgba(0, 240, 255, 0.1); }
+    .repo-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem; }
+    .repo-top a { color: var(--cyan); text-decoration: none; font-weight: 700; font-size: 0.92rem; }
+    .repo-top a:hover { text-decoration: underline; }
+    .lang { font-size: 0.7rem; color: var(--green); border: 1px solid var(--border); padding: 0.1rem 0.45rem; }
+    .repo p { font-size: 0.8rem; color: var(--muted); margin-bottom: 0.75rem; }
+    .repo-foot { display: flex; justify-content: space-between; font-size: 0.72rem; color: var(--text); border-top: 1px solid var(--border); padding-top: 0.5rem; }
 
-    .matrix th, .matrix td {
-      padding: 0.75rem 0.95rem;
-      text-align: left;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .matrix th {
-      background: #111722;
-      color: var(--cyan);
-      font-size: 0.76rem;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-    }
-
-    .matrix tr:last-child td { border-bottom: none; }
-    .matrix td:first-child { color: #ffffff; font-weight: 600; white-space: nowrap; }
-    .matrix td:last-child { color: var(--muted); }
-
-    .ascii-box {
-      background: #06090e;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 1rem 1.15rem;
-      font-size: 0.78rem;
-      color: #cbd5e1;
-      overflow-x: auto;
-      line-height: 1.45;
-    }
-
-    /* Endpoints & Footer */
-    .endpoints {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.75rem;
-    }
-
+    .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 2rem; }
     .btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
-      background: var(--bg-elevated);
-      border: 1px solid var(--border-bright);
-      color: var(--text);
-      text-decoration: none;
-      padding: 0.55rem 0.95rem;
-      border-radius: 6px;
-      font-family: inherit;
-      font-size: 0.82rem;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-
-    .btn:hover {
-      border-color: var(--cyan);
+      background: var(--panel);
+      border: 1px solid var(--cyan);
       color: var(--cyan);
-      background: var(--cyan-glow);
+      text-decoration: none;
+      padding: 0.55rem 1rem;
+      font-family: inherit;
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: 0.15s;
     }
+    .btn:hover { background: var(--cyan); color: #000; font-weight: 700; }
 
     footer {
       border-top: 1px solid var(--border);
-      padding-top: 1.25rem;
+      padding-top: 1rem;
+      font-size: 0.75rem;
       color: var(--muted);
-      font-size: 0.78rem;
       display: flex;
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 0.5rem;
-    }
-
-    @media (max-width: 600px) {
-      .grid { grid-template-columns: 1fr; }
-      .matrix td:first-child { white-space: normal; }
     }
   </style>
 </head>
 <body>
-  <main class="container">
-    <!-- Top Live Status -->
-    <div class="telemetry-bar">
-      <div class="status-pill"><span class="pulse-dot"></span> ZERMATT-NODE // AS13030 ONLINE</div>
-      <div>46.0207° N, 7.7491° E (1,620m)</div>
-      <div id="ch-clock">CET --:--:--</div>
+  <canvas id="hex-canvas"></canvas>
+  <div class="scanlines"></div>
+
+  <div class="wrap">
+    <div class="hud-top">
+      <div class="live"><span class="dot-pulse"></span> ZERMATT-NODE // KERNEL 6.11-ZEN</div>
+      <div>AS13030 · 46.0207° N, 7.7491° E</div>
+      <div id="clock">CH --:--:--</div>
     </div>
 
-    <!-- Header -->
     <header>
-      <div class="prompt-tag">[root@zermatt-node]# ./whoami --public</div>
-      <h1>Flurin Matteo Zurbriggen</h1>
-      <div class="subtitle">LOW-LEVEL SYSTEMS // REVERSE ENGINEERING // ZERMATT, CH</div>
-      <div class="badges">
-        <div class="badge"><span>UNI</span> HES-SO Valais-Wallis (BSc CS)</div>
-        <div class="badge"><span>KERNEL</span> Linux 6.11-zen / eBPF-XDP</div>
-        <div class="badge"><span>LANGS</span> Rust · C++20 · C11 · ASM</div>
-        <div class="badge"><span>PGP</span> 0x9F4B2C8E</div>
+      <div class="boot">[root@zermatt-node]# ./init_session --user="Flurin Matteo Zurbriggen"</div>
+      <h1 class="glitch">FLURIN MATTEO ZURBRIGGEN</h1>
+      <div class="sub">LOW-LEVEL SYSTEMS // eBPF-XDP KERNEL // REVERSE ENGINEERING</div>
+      <div class="tags">
+        <div class="tag"><b>EDU</b> HES-SO Valais-Wallis (BSc CS)</div>
+        <div class="tag"><b>LOC</b> Zermatt / Sierre, CH</div>
+        <div class="tag"><b>CORE</b> Rust · C++20 · C11 · ASM</div>
+        <div class="tag"><b>OS</b> Arch Linux + NixOS</div>
       </div>
     </header>
 
-    <!-- 0x01 Interactive Shell -->
-    <section>
-      <div class="sec-header">
-        <h2>0x01 // Interactive Shell</h2>
-        <span class="sec-hint">type 'help' or click a command</span>
-      </div>
-      <div class="terminal" id="terminal-box">
-        <div class="terminal-top">
-          <div class="dots"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span></div>
-          <span>flurin@matterhorn-workstation: ~ (zsh)</span>
-          <span>pty/0</span>
+    <div class="grid-2">
+      <!-- Interactive Shell -->
+      <div class="box" id="term-box">
+        <div class="box-head">
+          <span>0x01 // Interactive Root Shell</span>
+          <span>zsh · pty/0</span>
         </div>
-        <div class="terminal-body" id
+        <div class="term-body" id="term-out">
+          <div class="line c-muted">Session established. Type <span class="c-green">help</span> or click a command below.</div>
+          <div class="prompt-row" id="p-row">
+            <span>root@zermatt:~#</span>
+            <input type="text" id="cmd-in" autocomplete="off" spellcheck="false" placeholder="neofetch" />
+          </div>
+        </div>
+        <div class="chips">
+          <button class="chip" data-c="neofetch">neofetch</button>
+          <button class="chip" data-c="projects">projects</button>
+          <button class="chip" data-c="dmesg">dmesg</button>
+          <button class="chip" data-c="lab">lab</button>
+          <button class="chip" data-c="matrix">matrix</button>
+          <button class="chip" data-c="clear">clear</button>
+        </div>
+      </div>
+
+      <!-- Live eBPF/XDP Monitor -->
+      <div class="box">
+        <div class="box-head">
+          <span>0x02 // XDP Ring Telemetry</span>
+          <span style="color:var(--green)">HOOKED: eth0</span>
+        </div>
+        <div class="xdp-wrap">
+          <canvas id="xdp-canvas"></canvas>
+          <div class="xdp-stats">
+            <div class="stat-card">
+              <div class="c-muted">XDP_DROP (FLOOD)</div>
+              <div class="stat-val" style="color:var(--red)" id="drop-rate">14.82 Mpps</div>
+            </div>
+            <div class="stat-card">
+              <div class="c-muted">XDP_PASS (CLEAN)</div>
+              <div class="stat-val" style="color:var(--green)" id="pass-rate">1.24 Mpps</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sec-title">
+      <span>0x03 // Deployed Kernel &amp; Systems Repositories</span>
+      <span id="sync-lbl" class="c-muted">github.com/FlurinMatteo</span>
+    </div>
+
+    <div class="repos">
+      <article class="repo" data-r="matterhorn-lidar-slam">
+        <div class="repo-top">
+          <a href="https://github.com/FlurinMatteo/matterhorn-lidar-slam" target="_blank" rel="noopener">matterhorn-lidar-slam</a>
+          <span class="lang">C++ / CUDA</span>
+        </div>
+        <p>Real-time 3D LiDAR-Inertial Odometry &amp; CUDA SLAM engine for autonomous alpine search-and-rescue UAVs.</p>
+        <div class="repo-foot"><span>1.4M pts/s · 120Hz</span><span class="st">★ --</span></div>
+      </article>
+
+      <article class="repo" data-r="mgb-sbb-transit-engine">
+        <div class="repo-top">
+          <a href="https://github.com/FlurinMatteo/mgb-sbb-transit-engine" target="_blank" rel="noopener">mgb-sbb-transit-engine</a>
+          <span class="lang">Rust</span>
+        </div>
+        <p>Zero-allocation Rust GTFS-RT rail telemetry daemon &amp; p99 delay prediction engine for MGB &amp; SBB.</p>
+        <div class="repo-foot"><span>48k msg/s · 1.18ms p99</span><span class="st">★ --</span></div>
+      </article>
+
+      <article class="repo" data-r="zero-copy-kv-store">
+        <div class="repo-top">
+          <a href="https://github.com/FlurinMatteo/zero-copy-kv-store" target="_blank" rel="noopener">zero-copy-kv-store</a>
+          <span class="lang">Rust</span>
+        </div>
+        <p>Distributed crash-safe LSM-tree storage engine written from scratch in Rust using Linux io_uring &amp; Bloom filters.</p>
+        <div class="repo-foot"><span>io_uring · zero-copy</span><span class="st">★ --</span></div>
+      </article>
+
+      <article class="repo" data-r="ebpf-net-sentinel">
+        <div class="repo-top">
+          <a href="https://github.com/FlurinMatteo/ebpf-net-sentinel" target="_blank" rel="noopener">ebpf-net-sentinel</a>
+          <span class="lang">C / eBPF</span>
+        </div>
+        <p>Kernel-space XDP packet filter and line-rate DDoS mitigation firewall dropping floods inside the NIC driver.</p>
+        <div class="repo-foot"><span>14.8 Mpps XDP_DROP</span><span class="st">★ --</span></div>
+      </article>
+    </div>
+
+    <div class="actions">
+      <a class="btn" href="https://github.com/FlurinMatteo" target="_blank" rel="noopener">[ GITHUB // @FlurinMatteo ]</a>
+      <a class="btn" href="https://github.com/FlurinMatteo/dotfiles" target="_blank" rel="noopener">[ DOTFILES // HYPRLAND + NVIM ]</a>
+      <button class="btn" id="pgp-btn" type="button">[ COPY PGP // 0x9F4B2C8E ]</button>
+    </div>
+
+    <footer>
+      <span>Flurin Matteo Zurbriggen · Zermatt, Valais, Switzerland</span>
+      <span>HES-SO Valais-Wallis · Systems &amp; Security</span>
+    </footer>
+  </div>
+
+  <script>
+    // 1. Swiss Clock
+    function tickClock() {
+      const t = new Intl.DateTimeFormat('en-GB', {
+        timeZone: 'Europe/Zurich', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false
+      }).format(new Date());
+      document.getElementById('clock').textContent = `ZERMATT ${t} CH`;
+    }
+    tickClock();
+    setInterval(tickClock, 1000);
+
+    // 2. Hex Rain Background
+    const hexCanvas = document.getElementById('hex-canvas');
+    const hCtx = hexCanvas.getContext('2d');
+    let matrixActive = true;
+    function resizeHex() {
+      hexCanvas.width = window.innerWidth;
+      hexCanvas.height = window.innerHeight;
+    }
+    resizeHex();
+    window.addEventListener('resize', resizeHex);
+    const cols = Math.floor(window.innerWidth / 22);
+    const drops = Array(cols).fill(1);
+    const chars = '0123456789ABCDEF';
+    setInterval(() => {
+      if (!matrixActive) { hCtx.clearRect(0, 0, hexCanvas.width, hexCanvas.height); return; }
+      hCtx.fillStyle = 'rgba(5, 8, 12, 0.12)';
+      hCtx.fillRect(0, 0, hexCanvas.width, hexCanvas.height);
+      hCtx.fillStyle = '#00ff9d';
+      hCtx.font = '13px monospace';
+      for (let i = 0; i < drops.length; i++) {
+        const ch = chars[Math.floor(Math.random() * chars.length)];
+        hCtx.fillText(ch, i * 22, drops[i] * 18);
+        if (drops[i] * 18 > hexCanvas.height && Math.random() > 0.975) drops[i] = 0;
+        drops[i]++;
+      }
+    }, 55);
+
+    // 3. Live XDP Oscilloscope
+    const xCanvas = document.getElementById('xdp-canvas');
+    const xCtx = xCanvas.getContext('2d');
+    xCanvas.width = 360;
+    xCanvas.height = 145;
+    const dropBuf = Array(45).fill(70);
+    const passBuf = Array(45).fill(115);
+    setInterval(() => {
+      const dVal = 14.1 + Math.random() * 1.4;
+      const pVal = 1.1 + Math.random() * 0.35;
+      document.getElementById('drop-rate').textContent = `${dVal.toFixed(2)} Mpps`;
+      document.getElementById('pass-rate').textContent = `${pVal.toFixed(2)} Mpps`;
+      dropBuf.push(135 - (dVal * 6.5)); dropBuf.shift();
+      passBuf.push(135 - (pVal * 18)); passBuf.shift();
+
+      xCtx.fillStyle = '#040609';
+      xCtx.fillRect(0, 0, xCanvas.width, xCanvas.height);
+      xCtx.strokeStyle = '#111c29';
+      for (let y = 25; y < 145; y += 30) { xCtx.beginPath(); xCtx.moveTo(0, y); xCtx.lineTo(360, y); xCtx.stroke(); }
+
+      xCtx.strokeStyle = '#ff2a6d';
+      xCtx.lineWidth = 2;
+      xCtx.beginPath();
+      dropBuf.forEach((v, i) => i === 0 ? xCtx.moveTo(0, v) : xCtx.lineTo(i * 8.2, v));
+      xCtx.stroke();
+
+      xCtx.strokeStyle = '#00ff9d';
+      xCtx.beginPath();
+      passBuf.forEach((v, i) => i === 0 ? xCtx.moveTo(0, v) : xCtx.lineTo(i * 8.2, v));
+      xCtx.stroke();
+    }, 220);
+
+    // 4. Interactive Shell
+    const tOut = document.getElementById('term-out');
+    const cmdIn = document.getElementById('cmd-in');
+    const pRow = document.getElementById('p-row');
+    const hist = [];
+    let hIdx = -1;
+
+    const CMDS = {
+      help: () => 'Commands: neofetch | projects | dmesg | lab | matrix | pgp | clear',
+      neofetch: () => [
+        'flurin@matterhorn-workstation',
+        '-----------------------------',
+        'OS:      Arch Linux x86_64 (6.11.6-zen) + NixOS',
+        'Host:    ThinkPad X1 Carbon / Ryzen 9 7950X + RTX 4090',
+        'WM:      Hyprland (Wayland) · zsh · Neovim (<30ms)',
+        'Uni:     HES-SO Valais-Wallis (BSc Computer Science)',
+        'Loc:     Zermatt / Sierre, Switzerland (1,620m)'
+      ].join('\n'),
+      projects: () => [
+        '01. matterhorn-lidar-slam   [C++/CUDA]  3D LiDAR-Inertial SLAM for alpine UAVs',
+        '02. mgb-sbb-transit-engine  [Rust]      Zero-alloc GTFS-RT rail telemetry',
+        '03. zero-copy-kv-store      [Rust]      Crash-safe LSM engine with io_uring',
+        '04. ebpf-net-sentinel       [C/eBPF]    Line-rate XDP DDoS packet filter'
+      ].join('\n'),
+      dmesg: () => [
+        '[    0.412890] xdp_sentinel: attached native XDP program to eth0',
+        '[    1.094211] io_uring: registered 64 fixed buffers (zero-copy)',
+        '[    2.881004] cuda0: NVIDIA RTX 4090 voxel_grid_filter initialized',
+        '[    3.102944] wireguard: wg0 tunnel up -> AS13030 (1.2ms RTT)'
+      ].join('\n'),
+      lab: () => 'Init7 10Gbps Fiber -> OPNsense + XDP -> Ryzen 9 / RTX 4090 + 3x NixOS ARM64 k3s',
+      pgp: () => 'PGP Fingerprint: 4F92 8C1A 77E3 90D1 B24E 6A11 9F4B 2C8E',
+      matrix: () => {matrixActive = !matrixActive; return `Hex rain background: ${matrixActive ? 'ENABLED' : 'DISABLED'}`; }
+    };
+
+    function execCmd(raw) {
+      const c = raw.trim().toLowerCase();
+      if (!c) return;
+      hist.unshift(c); hIdx = -1;
+      if (c === 'clear') {
+        tOut.querySelectorAll('.line').forEach(e => e.remove());
+        return;
+      }
+      const l1 = document.createElement('div');
+      l1.className = 'line';
+      l1.innerHTML = `<span class="c-green">root@zermatt:~#</span> ${raw.replace(/</g, '&lt;')}`;
+      tOut.insertBefore(l1, pRow);
+
+      const l2 = document.createElement('div');
+      l2.className = 'line c-cyan';
+      l2.textContent = CMDS[c] ? CMDS[c]() : `zsh: command not found: ${c} (try 'help')`;
+      tOut.insertBefore(l2, pRow);
+      tOut.scrollTop = tOut.scrollHeight;
+    }
+
+    cmdIn.addEventListener('keydown', e => {
+      if (e.key === 'Enter') { execCmd(cmdIn.value); cmdIn.value = ''; }
+      else if (e.key === 'ArrowUp' && hIdx + 1 < hist.length) { cmdIn.value = hist[++hIdx]; }
+      else if (e.key === 'ArrowDown') { cmdIn.value = hIdx > 0 ? hist[--hIdx] : (hIdx = -1, ''); }
+      else if (e.key === 'Tab') {
+        e.preventDefault();
+        const m = Object.keys(CMDS).find(k => k.startsWith(cmdIn.value.trim().toLowerCase()));
+        if (m) cmdIn.value = m;
+      }
+    });
+
+    document.querySelectorAll('.chip').forEach(b => b.addEventListener('click', () => { execCmd(b.dataset.c); cmdIn.focus(); }));
+    document.getElementById('term-box').addEventListener('click', e => { if (e.target.tagName !== 'BUTTON') cmdIn.focus(); });
+
+    document.getElementById('pgp-btn').addEventListener('click', async function() {
+      try {
+        await navigator.clipboard.writeText('4F92 8C1A 77E3 90D1 B24E 6A11 9F4B 2C8E');
+        this.textContent = '[ COPIED: 0x9F4B2C8E ✓ ]';
+        setTimeout(() => { this.textContent = '[ COPY PGP // 0x9F4B2C8E ]'; }, 2000);
+      } catch (_) {}
+    });
+
+    fetch('https://api.github.com/users/FlurinMatteo/repos?per_page=20')
+      .then(r => r.ok ? r.json() : null)
+      .then(list => {
+        if (!Array.isArray(list)) return;
+        const byName = Object.fromEntries(list.map(r => [r.name, r]));
+        document.querySelectorAll('.repo[data-r]').forEach(el => {
+          const info = byName[el.dataset.r];
+          if (info) el.querySelector('.st').textContent = `★ ${info.stargazers_count}`;
+        });
+        document.getElementById('sync-lbl').textContent = 'LIVE // api.github.com';
+      }).catch(() => {});
+  </script>
+</body>
+</html>
