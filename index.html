@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Flurin Matteo Zurbriggen — Systems &amp; Kernel Engineering</title>
+  <meta name="description" content="Official page of Flurin Matteo Zurbriggen, Computer Science &amp; Systems Engineering student at HES-SO Valais-Wallis (Zermatt / Sierre, Switzerland). Focused on Rust, C++, eBPF/XDP, CUDA, and Linux internals." />
+  <meta name="keywords" content="Flurin Matteo Zurbriggen, FlurinMatteo, HES-SO Valais, Zermatt, Sierre, Systems Programming, Rust, C++, eBPF, XDP, CUDA, Reverse Engineering" />
+  <meta name="author" content="Flurin Matteo Zurbriggen" />
+  <link rel="canonical" href="https://flurinmatteo.github.io/" />
+
+  <!-- Open Graph / Social Preview -->
+  <meta property="og:title" content="Flurin Matteo Zurbriggen — Systems &amp; Kernel Engineering" />
+  <meta property="og:description" content="BSc Computer Science @ HES-SO Valais-Wallis · Low-Level Systems, eBPF/XDP, Rust &amp; Reverse Engineering · Zermatt, Switzerland." />
+  <meta property="og:type" content="profile" />
+  <meta property="og:url" content="https://flurinmatteo.github.io/" />
+
+  <!-- Structured Data (JSON-LD) for Google Search -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Flurin Matteo Zurbriggen",
+    "alternateName": "FlurinMatteo",
+    "url": "https://flurinmatteo.github.io/",
+    "jobTitle": "Computer Science & Systems Engineering Student",
+    "affiliation": {
+      "@type": "CollegeOrUniversity",
+      "name": "HES-SO Valais-Wallis"
+    },
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Zermatt",
+      "addressRegion": "Valais",
+      "addressCountry": "CH"
+    },
+    "sameAs": [
+      "https://github.com/FlurinMatteo"
+    ],
+    "knowsAbout": [
+      "Systems Programming",
+      "Rust",
+      "C++",
+      "eBPF",
+      "XDP",
+      "CUDA",
+      "Linux Kernel",
+      "Reverse Engineering"
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg: #0d1117;
+      --panel: #161b22;
+      --border: #30363d;
+      --text: #e6edf3;
+      --muted: #8b949e;
+      --cyan: #38bdf8;
+      --green: #10b981;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      line-height: 1.6;
+      padding: 3rem 1.5rem;
+    }
+    .container { max-width: 780px; margin: 0 auto; }
+    header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 1.75rem;
+      margin-bottom: 2rem;
+    }
+    .prompt { color: var(--green); font-size: 0.9rem; margin-bottom: 0.5rem; }
+    h1 {
+      font-size: 2rem;
+      letter-spacing: 0.04em;
+      color: #ffffff;
+      margin-bottom: 0.4rem;
+    }
+    .subtitle { color: var(--cyan); font-size: 0.95rem; }
+    .meta { color: var(--muted); font-size: 0.85rem; margin-top: 0.75rem; }
+    section { margin-bottom: 2rem; }
+    h2 {
+      font-size: 0.95rem;
+      color: var(--cyan);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 0.9rem;
+    }
+    p { color: var(--text); font-size: 0.92rem; margin-bottom: 1rem; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1rem;
+    }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 1.1rem;
+    }
+    .card-title {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.45rem;
+    }
+    .card-title a {
+      color: var(--cyan);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+    .card-title a:hover { text-decoration: underline; }
+    .lang {
+      font-size: 0.75rem;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 0.1rem 0.45rem;
+      border-radius: 999px;
+    }
+    .card p { font-size: 0.85rem; color: var(--muted); margin-bottom: 0; }
+    .links { display: flex; flex-wrap: wrap; gap: 1rem; }
+    .btn {
+      display: inline-block;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      color: var(--text);
+      text-decoration: none;
+      padding: 0.55rem 1rem;
+      border-radius: 6px;
+      font-size: 0.88rem;
+    }
+    .btn:hover { border-color: var(--cyan); color: var(--cyan); }
+    footer {
+      border-top: 1px solid var(--border);
+      padding-top: 1.25rem;
+      color: var(--muted);
+      font-size: 0.8rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header>
+      <div class="prompt">[root@zermatt-node]# ./whoami --public</div>
+      <h1>Flurin Matteo Zurbriggen</h1>
+      <div class="subtitle">LOW-LEVEL SYSTEMS // REVERSE ENGINEERING // ZERMATT, CH</div>
+      <div class="meta">BSc Computer Science &amp; Systems Engineering @ HES-SO Valais-Wallis · PGP: 0x9F4B2C8E</div>
+    </header>
+
+    <section>
+      <h2>0x01 // About</h2>
+      <p>
+        Computer Science undergraduate based in Zermatt and Sierre (Valais, Switzerland), focusing on kernel-space packet filtering, zero-allocation distributed systems, GPU-accelerated perception, and reproducible Linux environments.
+      </p>
+    </section>
+
+    <section>
+      <h2>0x02 // Selected Repositories</h2>
+      <div class="grid">
+        <article class="card">
+          <div class="card-title">
+            <a href="https://github.com/FlurinMatteo/matterhorn-lidar-slam">matterhorn-lidar-slam</a>
+            <span class="lang">C++ / CUDA</span>
+          </div>
+          <p>Real-time 3D LiDAR-Inertial Odometry &amp; CUDA SLAM engine for autonomous alpine rescue UAVs.</p>
+        </article>
+
+        <article class="card">
+          <div class="card-title">
+            <a href="https://github.com/FlurinMatteo/mgb-sbb-transit-engine">mgb-sbb-transit-engine</a>
+            <span class="lang">Rust</span>
+          </div>
+          <p>Zero-allocation Rust GTFS-RT rail telemetry daemon &amp; p99 delay prediction engine for MGB &amp; SBB.</p>
+        </article>
+
+        <article class="card">
+          <div class="card-title">
+            <a href="https://github.com/FlurinMatteo/zero-copy-kv-store">zero-copy-kv-store</a>
+            <span class="lang">Rust</span>
+          </div>
+          <p>Distributed crash-safe LSM-tree storage engine written in Rust using Linux io_uring and Bloom filters.</p>
+        </article>
+
+        <article class="card">
+          <div class="card-title">
+            <a href="https://github.com/FlurinMatteo/ebpf-net-sentinel">ebpf-net-sentinel</a>
+            <span class="lang">C / eBPF</span>
+          </div>
+          <p>Kernel-space XDP packet filter and line-rate DDoS mitigation firewall at the NIC driver level.</p>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <h2>0x03 // Endpoints</h2>
+      <div class="links">
+        <a class="btn" href="https://github.com/FlurinMatteo">GitHub (@FlurinMatteo)</a>
+        <a class="btn" href="https://github.com/FlurinMatteo/dotfiles">Dotfiles (Arch / NixOS / Neovim)</a>
+      </div>
+    </section>
+
+    <footer>
+      <span>Flurin Matteo Zurbriggen · Zermatt, Valais, Switzerland</span>
+      <span>AS13030 // 46.0207° N, 7.7491° E</span>
+    </footer>
+  </main>
+</body>
+</html>
